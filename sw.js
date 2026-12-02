@@ -1,7 +1,7 @@
 // Floor Height Calculator: keeps the app working offline.
 // When you upload a new index.html, change VERSION so phones pick up the update.
-const VERSION = 'fh-v1';
-const FILES = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
+const VERSION = 'fh-v2';
+const FILES = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './favicon.svg', './favicon-32.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
