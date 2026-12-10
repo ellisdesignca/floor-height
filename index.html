@@ -1,15 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#E4322E">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Floor Height">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="manifest" href="manifest.webmanifest">
 <title>Floor Height Calculator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -90,6 +81,25 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
 .startrow{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px}.startsel{flex:0 1 460px}
 .primary{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
 .note{font-size:13px;color:var(--mut)}
+.sits{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.sit[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.basis{font-size:15px;margin:0 0 12px}
+.trims{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.trim{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.trim .pf{position:relative;border:1px solid var(--line);border-radius:10px;aspect-ratio:10/7;display:flex;align-items:center;justify-content:center;color:var(--ink);margin-bottom:6px}
+.trim .pf svg{width:86%;height:auto}
+.trim .pf .pl{position:absolute;right:6px;bottom:6px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:var(--mut);margin:0}
+.trim .pf .pl:hover{color:var(--red);background:var(--card)}
+.trim .pf .pl svg{width:18px;height:18px}
+.trim h4{margin:0;font:600 16px/1.25 Archivo,sans-serif}
+.trim .br{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.trim .fit{font-size:14px;font-weight:600}
+.trim .nt{font-size:14px;color:var(--mut);margin:0}
+.trim .st{font-size:13px;display:flex;gap:6px;align-items:baseline}
+.cmbox{background:var(--card);border-left:4px solid var(--red);border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.cmbox b{display:block;font:600 16px/1.3 Archivo,sans-serif;margin-bottom:4px}
+.trim a{color:var(--red);font-weight:600;font-size:14px;margin-top:auto;text-decoration:none}
+.trim a:hover{text-decoration:underline}
 @media(max-width:780px){.top,.cols,.row2{grid-template-columns:minmax(0,1fr)}.fig{min-height:260px}}
 @media(max-width:560px){.layer{grid-template-columns:48px minmax(0,1fr) auto;grid-template-areas:'sw nm nm' '. in ac'}}
 </style></head><body>
@@ -141,6 +151,21 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
 </div>
 
 <div class="band" style="padding-top:0">
+  <h2>Trims that fit</h2>
+  <p class="lede" style="margin-bottom:10px">General trims Ritchie's carries, filtered to this job's heights. Pick where the new floor ends.</p>
+  <div class="sits" role="group" aria-label="Where the new floor ends">
+    <button class="sit" data-sit="hard" aria-pressed="true">Doorway to a hard floor</button>
+    <button class="sit" data-sit="carpet" aria-pressed="false">Doorway to carpet</button>
+    <button class="sit" data-sit="edge" aria-pressed="false">Floor stops (door, tile, hatch)</button>
+    <button class="sit" data-sit="stairs" aria-pressed="false">Top of stairs</button>
+  </div>
+  <p class="basis" id="basis"></p>
+  <div class="cmbox" id="cm"></div>
+  <div class="trims" id="trims" aria-live="polite"></div>
+  <p class="hint">Trims and colours from the RFMS export of Dec 4, 2026; heights from the brands' specs. Check RFMS for stock before quoting. More profiles are on the m-d Pro, Goodfellow and Schluter boards and can be ordered.</p>
+</div>
+
+<div class="band" style="padding-top:0">
   <p class="note">Typical thicknesses only. Check the product spec sheet, the flange and the doors on site before quoting.</p>
 </div>
 
@@ -150,13 +175,14 @@ const M=[
  {id:'sheet',g:'Floors',n:'Sheet vinyl',s:[['Standard',2],['Cushion',3]]},
  {id:'stick',g:'Floors',n:'Stick tile / VCT',s:[['Thin',2],['Standard',3]]},
  {id:'lvpg',g:'Floors',n:'Glue-down LVP',s:[['2 mm',2],['2.5 mm',2.5],['3 mm',3],['5 mm',5]]},
- {id:'lvpc',g:'Floors',n:'Click LVP + pad',s:[['4 mm',4],['5 mm',5],['6.5 mm',6.5],['8 mm',8]]},
- {id:'lam',g:'Floors',n:'Laminate',s:[['7 mm',7],['8 mm',8],['10 mm',10],['12 mm',12]]},
- {id:'eng',g:'Floors',n:'Engineered hardwood',s:[['3/8"',9.5],['1/2"',12.7],['5/8"',15.9],['3/4"',19]]},
+ {id:'lvpc',g:'Floors',n:'Click LVP (pad attached)',s:[['3.5 mm',3.5],['4.2 mm',4.2],['4.5 mm',4.5],['5 mm',5],['5.2 mm',5.2],['5.5 mm',5.5],['6 mm',6],['7 mm',7],['8 mm',8]]},
+ {id:'lam',g:'Floors',n:'Laminate',s:[['7 mm',7],['8 mm',8],['10 mm',10],['12 mm',12],['12.3 mm',12.3],['14 mm',14]]},
+ {id:'eng',g:'Floors',n:'Engineered hardwood',s:[['3/8"',9.5],['1/2"',12.7],['9/16"',14.3],['5/8"',15.9],['3/4"',19]]},
  {id:'sol',g:'Floors',n:'Solid hardwood',s:[['5/16"',7.9],['3/4"',19]]},
  {id:'cpt',g:'Floors',n:'Carpet + pad',s:[['Thin',10],['Standard',15],['Plush',20]]},
  {id:'tile',g:'Floors',n:'Tile + thinset',s:[['Small tile',10],['12×24',12],['24×48',14],['Thick bed',16]]},
- {id:'mer',g:'Underlayment and subfloor',n:'Meranti',s:[['5.5 mm',5.5]]},
+ {id:'mer',g:'Underlayment and subfloor',n:'Meranti (sold as 1/4")',s:[['Actual 5.2 mm',5.2]]},
+ {id:'upl',g:'Underlayment and subfloor',n:'U-Ply',s:[['5 mm',5]]},
  {id:'ply',g:'Underlayment and subfloor',n:'Plywood',s:[['1/4"',5.5],['3/8"',9],['1/2"',12],['5/8"',15.1],['3/4"',18.3]]},
  {id:'cbu',g:'Underlayment and subfloor',n:'Cement board + thinset',s:[['1/4"',9.4],['1/2"',15.7]]},
  {id:'mem',g:'Underlayment and subfloor',n:'Ditra + thinset',s:[['Ditra',5],['Ditra XL',10]]},
@@ -164,11 +190,76 @@ const M=[
  {id:'ul',g:'Pads and underlays',n:'Underlay',s:[['1.5 mm',1.5],['2 mm',2],['3 mm',3]]},
  {id:'cus',g:'Other',n:'Custom layer',s:[]}];
 const byId=Object.fromEntries(M.map(m=>[m.id,m]));
+/* Trims carried (RFMS export Dec 4, 2026). Ranges in mm. hard = height of the step at the doorway after the new floor; carpet, edge, stairs = new floor thickness. f = floor thickness the trim is made for. */
+const T=[
+ {n:'Metal T-moulding',p:'T',b:'m-d Pro',u:{hard:[0,2]},nt:'Two floors at the same height.',c:'Satin titanium',q:'m-d pro aluminum t-molding satin titanium'},
+ {n:'Flat metal moulding, 1" and 1-1/4"',p:'flat',b:'m-d Pro',u:{hard:[0,2]},nt:'Flat bar screwed over a level joint. Also used carpet to carpet.',c:'Titanium, silver, hammered silver, gold, dark bronze',q:'m-d pro flat metal moulding floor transition'},
+ {n:'Bevelled metal moulding, 1-1/2"',p:'bevel',url:'https://mdpro.com/product/aluminum-bevel-bar-residential-hammered-titanium-hti-1-1-2-in-38-mm-x-12-ft-3-7-m/',b:'m-d Pro',u:{hard:[1.5,9.5],carpet:[2,9.5],edge:[1.5,9.5]},nt:'3/8" tall, 1-1/2" wide. The bevel faces the lower floor.',c:'Titanium, hammered silver, dark bronze. Bevel bars also in gold and bronze',q:'m-d pro bevelled metal moulding 1-1/2'},
+ {n:'Slim trim 94"',p:'slim',url:'https://versatrim.com/slim-trim',b:'Goodfellow',u:{hard:[0,19],carpet:[0,19],edge:[0,19]},nt:'T-moulding, reducer or end cap on floors up to 3/4" (19 mm) total. The track takes floors up to 3 mm; thicker floors need the shim.',c:'Colour-matched to the floor (#3336, #9112, #9504, #1117 and more)',q:'Goodfellow SlimTrim transition'},
+ {n:'MDF T-moulding 72"',p:'T',url:'https://mdpro.com/product/mdf-laminate-t-molding',b:'m-d Pro',u:{hard:[0,2]},f:[6,14],nt:'For laminate and wood, in 6–9 mm and 10–14 mm sizes.',c:'#256, #258, #294, #476, #520, #521, #532, #533, #576, #672, #902 and more',q:'m-d pro MDF laminate T-moulding'},
+ {n:'MDF multipurpose reducer 72"',p:'red',url:'https://mdpro.com/product/mdf-laminate-reducer-color-786-use-with-6-9-mm-laminate-1-3-4-in-4-5-cm-x-6-ft-1-8-m/',b:'m-d Pro',u:{hard:[3,14],carpet:[6,14],edge:[6,14]},f:[6,14],nt:'Finishes laminate or wood next to a lower floor or carpet.',c:'#256, #258, #476, #533, #568, #576, #790, #902 and more',q:'m-d pro MDF multipurpose reducer laminate'},
+ {n:'Red oak T-moulding or reducer, 3/4" × 2" × 82"',p:'red',b:'Wood',u:{hard:[0,19],carpet:[17,20],edge:[17,20]},f:[17,20],nt:'For 3/4" solid hardwood. Stain to match.',c:'Natural red oak',q:'red oak flush reducer 3/4 hardwood'},
+ {n:'Subfloor leveller, 3/4" to 0',p:'ramp',b:'Tapered ramp',u:{hard:[12.7,19.5]},nt:'Tapered piece under the floor for a big step. Flag it for sales.',c:'Wood',q:'tapered floor leveler 3/4 to 0 transition ramp'},
+ {n:'LVP J moulding',p:'J',url:'https://mdpro.com/product/lvt-lvp-j-molding-satin-titanium-sti-15-64-in-9-32-in-6-mm-7-mm-x-12-ft-3-7-m',b:'m-d Pro',u:{edge:[5,7]},nt:'Caps the end of LVP at a door, wall or hatch. m-d lists its satin titanium J moulding for 6–7 mm floors, but the RFMS line says 5.5 mm, so hold the sample against the floor.',c:'Satin titanium',q:'m-d pro LVT J molding satin titanium'},
+ {n:'LVP reducer / cap 5.5 mm',p:'lvpred',b:'m-d Pro',u:{hard:[3,5.5],edge:[3,5.5]},nt:'Low reducer or end cap for thin vinyl and LVP. Check the sample: m-d sizes its LVP trims by finish.',c:'Satin clear',q:'m-d pro LVT reducer'},
+ {n:'VINPRO-RO, 9/32" (7 mm)',p:'vinpro',url:'https://www.schluter.com/Profiles/Profiles-for-LVT/LVT-Applications-on-Walls/Schluter%C2%AE-VINPRO-RO/p/VINPRO_RO',b:'Schluter',u:{edge:[6.5,7],stairs:[6.5,7]},nt:'Rounded edge for LVP on stairs and outside corners. Schluter says to pick a profile up to 0.5 mm taller than the floor, so this one suits 6.5–7 mm.',c:'Brushed nickel',q:'Schluter VINPRO-RO'},
+ {n:'Hatch cover moulding, 7/8"',ft:'Any flush hatch lid',p:'hatch',url:'https://mdpro.com/product/aluminum-hatch-cover-satin-titanium-sti-7-8-in-22-mm-x-12-ft-3-7-m/',b:'m-d Pro (CM1155)',u:{edge:[0,40]},nt:'A 7/8" wide strip that covers the gap around a flush floor hatch, so the lid still lifts out.',c:'Titanium',q:'m-d pro CM1155 aluminum hatch cover'},
+ {n:'SCHIENE edge trim',p:'L',url:'https://www.schluter.com/schluter-us/en_US/Profiles/For-Floors/Same-height-Transitions/Schluter-SCHIENE/p/SCHIENE',b:'Schluter',u:{edge:[6,12.5]},sz:[[8,'5/16" (8 mm)'],[10,'3/8" (10 mm)'],[12.5,'1/2" (12.5 mm)']],nt:'Metal L-angle set under the floor edge. Mostly for tile.',c:'Satin aluminum. 3/8" also in matte black',q:'Schluter SCHIENE edge trim'},
+ {n:'RENO-T',p:'renoT',url:'https://www.schluter.com/schluter-us/en_US/Profiles/For-Floors/Same-height-Transitions/Schluter%C2%AE-RENO-T/p/RENO_T',b:'Schluter',u:{hard:[0,2]},nt:'Level joint, mostly tile to another hard floor.',c:'Satin nickel',q:'Schluter RENO-T'},
+ {n:'RENO-U, 12.5 mm',p:'renoU',url:'https://www.schluter.com/schluter-us/en_US/Profiles/For-Floors/Sloped-Transitions/Schluter%C2%AE-RENO-U/p/RENO_U',b:'Schluter',u:{hard:[6,12.5],edge:[11,13]},nt:'Tile stepping down to a lower floor.',c:'Aluminum',q:'Schluter RENO-U'},
+ {n:'Pinned channel 3/8" + E-cap',p:'chan',b:'m-d Pro',u:{carpet:[1.5,3.5],edge:[1.5,3.5]},nt:'Channel screws down; the vinyl E-cap snaps over the sheet vinyl edge. Carpet tucks against it.',c:'E-cap: black, grey, brown, silver, fawn, sable, beige, charcoal',q:'m-d pro pinned channel e-cap sheet vinyl'},
+ {n:'Metal stair nosing, 1-5/8" drop',p:'nose1',url:'https://mdpro.com/product/aluminum-drop-stair-nosing-coventry-gold-cvg-1-5-8-in-41-mm-x-12-ft-3-7-m/',b:'m-d Pro (CM2191 type)',u:{stairs:[0,32]},nt:'1-1/8" over the tread, 1-5/8" down the riser. Caps a carpet stair, or a hard floor edge at the top step with carpet below.',c:'Titanium, silver, hammered silver, dark bronze, hammered antique bronze, matte black',q:'m-d pro CM2191 aluminum stair nosing'},
+ {n:'Metal stair nosing, 1-7/8" drop',p:'nose2',url:'https://mdpro.com/product/aluminum-stair-nosing-matte-black-pbk-1-7-8-in-47-5-mm-x-12-ft-3-7-m/',b:'m-d Pro (CM2193)',u:{stairs:[0,38]},nt:'1-3/16" over the tread, 1-7/8" down the riser, for thicker floors or carpet and pad.',c:'Titanium, dark bronze, matte black',q:'m-d pro CM2193 drop stair nosing'},
+ {n:'Vinyl overlap stair nosing, 1-7/8" × 1-7/8"',p:'vnose',b:'m-d Pro',u:{stairs:[0,8]},nt:'Commercial stairs with carpet tile, vinyl or rubber.',c:'Silver grey, beige, charcoal, grey, sable, fawn, burnt umber, black, brown',q:'m-d pro vinyl overlap stair nosing'},
+ {n:'Stair nosing for 1/4"–5/16" material',p:'vnose2',b:'m-d Pro',u:{stairs:[6,8]},nt:'Vinyl nosing for thin material on the tread.',c:'#48 grey',q:'vinyl stair nosing 1/4 5/16 material grey'},
+ {n:'LVP stair nosing, 5.5 mm',p:'lvpnose',url:'https://mdpro.com/products/md-pro-flooring-accessories/trims-for-luxury-vinyl/stair-profiles/',b:'m-d Pro',u:{stairs:[3,5.5]},nt:'Metal nosing for thin glue-down LVP. Check the sample against the floor.',c:'Satin titanium',q:'m-d pro LVT stair nosing'},
+ {n:'MDF laminate stair nose 94"',p:'woodnose',url:'https://mdpro.com/product/mdf-laminate-stair-nosing-color-902-use-with-6-9-mm-laminate-2-1-8-in-5-4-cm-x-8-ft-2-4-m/',b:'m-d Pro',u:{stairs:[10,14]},nt:'For 10–14 mm laminate and engineered floors.',c:'#520, #576',q:'m-d pro MDF laminate stair nose'},
+ {n:'Laminate flush stair nose, 12 mm',p:'woodnose',b:'Laminate',u:{stairs:[11,13]},nt:'Flush nose for 12 mm laminate.',c:'Laminate colour, plus a titanium metal version',q:'12mm laminate flush stair nose'},
+ {n:'Aluminum tile stair nosing, 10 and 12 mm',p:'tilenose',b:'m-d Pro',u:{stairs:[9,12.5]},nt:'Tile stairs.',c:'Titanium (10 mm), black (12 mm)',q:'m-d pro aluminum ceramic stair nosing'},
+ {n:'VersaEdge extra tall stair nose',p:'woodnose',url:'https://versatrim.com/versaedge-extra-tall',b:'Goodfellow',u:{stairs:[1,19]},nt:'1-1/2" tall nose for floors up to 3/4" (19 mm). Shims needed for a flush install on 5 mm floors and up.',c:'Colour-matched laminate face',q:'VersaEdge extra tall stair nose'}];
+/* Lines with their own colour-matched trims (RFMS export) and their thickness from the wall labels and brand specs. */
+const CM=[
+ {n:'HydroGen 6',t:[6,6],k:{hard:'T-moulding, reducer',carpet:'reducer',edge:'reducer',stairs:'stair nose'}},
+ {n:'HydroGen 7',t:[7,7],k:{hard:'T-moulding, reducer',carpet:'reducer',edge:'reducer',stairs:'stair nose'}},
+ {n:'HydroGen 8',t:[8,8],k:{hard:'T-moulding, reducer',carpet:'reducer',edge:'reducer',stairs:'stair nose'}},
+ {n:'Cloud 8',t:[8,8],k:{hard:'T-moulding, reducer',carpet:'reducer',edge:'reducer'}},
+ {n:'Evolution Magma',t:[4.2,5.2],k:{hard:'T-moulding, reducer',carpet:'reducer',edge:'reducer'}},
+ {n:'Hydrowood',t:[8,8],k:{hard:'T-moulding'}},
+ {n:'Concerto XL',t:[12,12],k:{hard:'T-moulding, reducer',carpet:'reducer',edge:'reducer',stairs:'nosing'}},
+ {n:'Concerto Edge',t:[12.3,12.3],k:{hard:'T-moulding, reducer',carpet:'reducer',edge:'reducer'}},
+ {n:'Roxston Lakeside Park',t:[12,12],k:{hard:'T-moulding, reducer',carpet:'reducer',edge:'reducer',stairs:'stair nose'}},
+ {n:'Maven',t:[12,12],k:{hard:'reducer',carpet:'reducer',edge:'reducer',stairs:'stair nose, flush nosing'}},
+ {n:'Nouveau engineered',t:[12.7,19],k:{hard:'T-moulding, reducer',carpet:'reducer',edge:'reducer',stairs:'stair nose'}}];
+const PF={
+ T:'M22 60 Q100 50 178 60 Q186 62 185 68 L183 72 L112 72 L112 98 Q112 102 108 102 L92 102 Q88 102 88 98 L88 72 L17 72 L15 68 Q14 62 22 60 Z',
+ flat:'M24 64 L176 64 Q180 64 180 68 L180 72 L20 72 L20 68 Q20 64 24 64 Z M60 64 v8 M140 64 v8',
+ bevel:'M26 96 L66 58 L174 58 L174 96 Z M96 58 v38 M150 58 v38',
+ slim:'M22 62 Q100 54 178 62 L178 70 L22 70 Z M84 70 L84 98 L116 98 L116 70',
+ red:'M18 58 L118 58 Q132 58 146 68 L182 94 L182 98 L130 98 L130 72 L118 72 L118 84 L106 84 L106 72 L18 72 Z',
+ ramp:'M20 100 L180 46 L180 100 Z',
+ J:'M36 58 L148 58 Q158 58 158 68 L158 104 L58 104 L58 96 L150 96 L150 68 Q150 66 148 66 L36 66 Z',
+ lvpred:'M26 62 L116 62 Q124 62 132 68 L178 96 L178 100 L120 100 L120 70 L26 70 Z',
+ vinpro:'M30 52 L134 52 A30 30 0 0 1 164 82 L164 118 L156 118 L156 82 A22 22 0 0 0 134 60 L30 60 Z',
+ hatch:'M40 66 L160 66 Q164 66 164 70 L164 76 L36 76 L36 70 Q36 66 40 66 Z M94 76 L94 98 L106 98 L106 76',
+ L:'M66 40 L74 40 L74 100 L170 100 L170 108 L66 108 Z M96 100 v8 M120 100 v8 M144 100 v8',
+ renoT:'M56 58 L144 58 Q148 58 148 62 L148 66 L104 66 L104 116 L96 116 L96 66 L52 66 L52 62 Q52 58 56 58 Z',
+ renoU:'M30 110 L30 102 L96 102 L96 52 L104 52 Q110 52 116 58 L172 102 L172 110 Z',
+ chan:'M30 104 L170 104 L170 96 L124 96 L124 64 L116 64 L116 96 L84 96 L84 64 L76 64 L76 96 L30 96 Z M40 96 l4 -6 l4 6 M56 96 l4 -6 l4 6 M136 96 l4 -6 l4 6 M152 96 l4 -6 l4 6',
+ nose1:'M48 40 L138 40 Q150 40 150 52 L150 126 L142 126 L142 52 Q142 48 138 48 L48 48 Z M70 40 v-4 M90 40 v-4 M110 40 v-4 M130 40 v-4',
+ nose2:'M44 34 L140 34 Q152 34 152 46 L152 132 L144 132 L144 46 Q144 42 140 42 L44 42 Z M66 34 v-4 M86 34 v-4 M106 34 v-4 M126 34 v-4',
+ vnose:'M40 34 L146 34 Q162 34 162 50 L162 130 L150 130 L150 50 Q150 46 146 46 L40 46 Z M60 34 v-4 M80 34 v-4 M100 34 v-4 M120 34 v-4',
+ vnose2:'M36 54 L140 54 Q160 54 160 74 L160 110 L150 110 L150 74 Q150 64 140 64 L36 64 Z M56 54 v-4 M76 54 v-4 M96 54 v-4 M116 54 v-4',
+ lvpnose:'M36 62 L128 62 Q160 62 160 94 L160 112 L152 112 L152 94 Q152 70 128 70 L36 70 Z',
+ woodnose:'M30 54 L138 54 Q168 54 168 84 L168 104 L122 104 L122 80 L30 80 Z',
+ tilenose:'M40 104 L124 104 L124 66 Q124 58 132 58 L164 58 L164 112 L156 112 L156 66 L132 66 L132 112 L40 112 Z M62 104 v8 M86 104 v8 M108 104 v8'};
+const pfSvg=k=>`<svg viewBox="0 0 200 140" aria-hidden="true"><path d="${PF[k]||PF.T}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+const extIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let SIT='hard';
 const EX=[
- ['Sheet vinyl on Meranti → glue-down LVP on new Meranti',[['sheet',2],['mer',5.5]],[['lvpg',2.5],['mer',5.5]]],
- ['Sheet vinyl → click LVP (pad attached)',[['sheet',2]],[['lvpc',6.5]]],
+ ['Sheet vinyl on Meranti → glue-down LVP on new Meranti',[['sheet',2],['mer',5.2]],[['lvpg',2.5],['mer',5.2]]],
+ ['Sheet vinyl → click LVP (pad attached)',[['sheet',2]],[['lvpc',6]]],
  ['Carpet + pad → laminate 12 mm on underlay',[['cpt',15]],[['lam',12],['ul',2]]],
- ['Bare subfloor → sheet vinyl on Meranti',[],[['sheet',2],['mer',5.5]]],
+ ['Bare subfloor → sheet vinyl on Meranti',[],[['sheet',2],['mer',5.2]]],
  ['Tile on plywood → tile on Ditra',[['tile',14],['ply',9]],[['tile',12],['mem',5]]],
  ['Blank',[],[]]];
 const S={old:[],new:[]},PK={k:null,i:null,m:null};let GM='step';
@@ -204,6 +295,7 @@ function tex(id,w,h){
     case'cpt':{const p=h*.38;r=R(0,0,w,h-p,'#9585b4');for(let x=2;x<w;x+=3.5)r+=`<line x1="${x}" x2="${x+(x%7<3.5?.8:-.8)}" y1="${(h-p).toFixed(1)}" y2="${Math.max(0,(h-p)*.12).toFixed(1)}" stroke="#6f5f92" stroke-width="1"/>`;r+=R(0,h-p,w,p,'#c5b28c')+dots(h-p,p,'#8f7b57',5,1);break}
     case'tile':{const t=Math.max(1,h*.3);r=R(0,0,w,h-t,'#dcd6cc')+R(0,0,w,Math.max(1,(h-t)*.12),'#f4f1ea');for(let x=44;x<w;x+=92)r+=R(x-1.5,0,3,h-t,'#8c867c');let z=`M0 ${h}`;for(let x=0;x<=w;x+=8)z+=` L${x} ${(h-t+(x/8%2?t*.45:0)).toFixed(1)}`;z+=` L${w} ${h} Z`;r+=R(0,h-t,w,t,'#9a9ea2')+`<path d="${z}" fill="#83878b"/>`;break}
     case'mer':r=bands(0,h,3,'#c07a52','#a55f3b');break;
+    case'upl':r=bands(0,h,3,'#e9d3a6','#d3b47c');break;
     case'ply':r=bands(0,h,Math.max(3,Math.min(9,Math.round(h/2.6))|1),'#e2bf88','#c69b5f');break;
     case'cbu':r=R(0,0,w,h,'#8f9397')+dots(0,h,'#6c7074',4,.9)+dots(0,h,'#b5b9bc',7,.7)+R(0,0,w,.8,'#e3e3e3')+R(0,h-.8,w,.8,'#e3e3e3');break;
     case'mem':{const t=h*.3,y0=h*.15,hh=h*.5;r=R(0,0,w,h,'#a2a6aa');let z=`M0 ${y0+hh}`;for(let x=0;x<w;x+=10)z+=` L${x} ${y0} L${x+5} ${y0} L${x+5} ${y0+hh} L${x+10} ${y0+hh}`;r+=`<path d="${z}" stroke="#e8942a" stroke-width="${Math.max(1,h*.12).toFixed(1)}" fill="none"/>`+R(0,h-t,w,Math.max(.8,h*.06),'#f4f1ea');break}
@@ -276,7 +368,19 @@ function calc(){
   else t='Over 1/2" step: custom or stepped transition. Flag for sales.';
   $('sug').innerHTML=`<div class="note">After the new floor</div><b>${aa<1.5?'About level with the next room':'Next room '+(after>0?'higher':'lower')+' by '+(U.eu==='in'?inch(after)+' ('+mmT(after)+')':mmT(after)+' ('+inch(after)+')')}</b>${esc(t)}<p class="hint">Rough guide only. Match the transition to the products chosen.</p>`;
   const L=a=>a.length?a.map(l=>byId[l[0]].n+' '+sizeLabel(byId[l[0]],l[1])).join(' + '):'bare subfloor';
+  trims(n,after);
   draw();
+}
+function trims(n,after){
+  const aa=Math.abs(after),k=SIT,v=k==='hard'?aa:n,fmt=mm=>U.eu==='in'?inch(mm)+' ('+mmT(mm)+')':mmT(mm)+' ('+inch(mm)+')';
+  $('basis').innerHTML=k==='hard'?(aa<1.5?'Matching trims for a <b>level</b> doorway (set in Next room height).':'Matching trims for a <b>'+fmt(aa)+'</b> step at the doorway (set in Next room height).'):'Matching trims for a new floor <b>'+fmt(n)+'</b> thick.';
+  const cm=CM.filter(c=>c.k[k]&&n>=c.t[0]-0.6&&n<=c.t[1]+0.6);
+  $('cm').innerHTML='<b>Colour-matched trims</b>'+(cm.length?'Floors this thick with their own trims in the floor\u2019s colour: '+cm.map(c=>esc(c.n)+' ('+esc(c.k[k])+')').join(', ')+'. Use those first if the job is one of these floors.':'Many floors (HydroGen, Cloud 8, Magma, Concerto, Roxston, Maven, Nouveau) have their own trims in the floor\u2019s colour. None of those is this thickness, so use a trim below.')+' Look them up in RFMS under the product name.';
+  const ok=T.filter(t=>{const r=t.u[k];if(!r)return false;if(t.f&&(n<t.f[0]-0.3||n>t.f[1]+0.3))return false;return v>=r[0]-0.3&&v<=r[1]+0.3});
+  const rng=r=>r[0]<=0.05?'up to '+(U.eu==='in'?inch(r[1]):r[1]+' mm'):(U.eu==='in'?inch(r[0])+' to '+inch(r[1]):r[0]+'–'+r[1]+' mm');
+  $('trims').innerHTML=ok.length?ok.map(t=>{const r=t.u[k];let sz='';if(t.sz){const z=t.sz.find(x=>x[0]>=v-0.3)||t.sz[t.sz.length-1];sz=`<div class="fit">Use the ${esc(z[1])} size</div>`}
+    const href=t.url||'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(t.q),lab=t.url?'Product page':'See pictures';
+    return `<div class="trim"><div class="pf">${pfSvg(t.p)}<a class="pl" href="${href}" target="_blank" rel="noopener" aria-label="${lab}: ${esc(t.n)}">${extIcon}</a></div><div class="br">${esc(t.b)}</div><h4>${esc(t.n)}</h4><div class="fit">${t.ft?esc(t.ft):k==='hard'?(r[1]<=2?'Level floors':'Step '+rng(r)):'Floor '+rng(r)}</div>${sz}<p class="nt">${esc(t.nt)}</p><div class="st"><span>Colours: ${esc(t.c)}</span></div><a href="${href}" target="_blank" rel="noopener">${lab} ↗</a></div>`}).join(''):`<p class="hint" style="margin:0">Nothing in stock fits this exactly${k==='hard'&&aa>19.5?': a step this big needs a custom transition. Flag it for sales':''}. Check the boards for profiles to order.</p>`;
 }
 function segs(){document.querySelectorAll('[data-seg]').forEach(b=>b.setAttribute('aria-pressed',String(U[b.dataset.seg]===b.dataset.v)))}
 function load(i){const e=EX[i];S.old=e[1].map(l=>l.slice());S.new=e[2].map(l=>l.slice());PK.k=PK.i=PK.m=null;list('old');list('new');picker();calc()}
@@ -286,7 +390,8 @@ document.addEventListener('input',e=>{const t=e.target;if(t.dataset.f==='t'){con
 document.addEventListener('change',e=>{if(e.target.dataset.f==='t')list(e.target.dataset.k)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cust'){const v=num(e.target.value);if(v>0)setLayer(toMM(v))}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;
-  if(b.dataset.mode){GM=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));calc()}
+  if(b.dataset.sit){SIT=b.dataset.sit;document.querySelectorAll('[data-sit]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));calc()}
+  else if(b.dataset.mode){GM=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));calc()}
   else if(b.dataset.seg){U[b.dataset.seg]=b.dataset.v;save();segs();if(b.dataset.seg==='eu')$('gapU').value=U.eu;list('old');list('new');picker();calc()}
   else if(b.dataset.add){PK.k=b.dataset.add;PK.i=null;PK.m=null;picker();$('pk-'+PK.k).scrollIntoView({block:'nearest',behavior:'smooth'})}
   else if(f==='edit'){PK.k=b.dataset.k;PK.i=+b.dataset.i;PK.m=S[PK.k][PK.i][0];picker()}
@@ -304,5 +409,4 @@ const ro=new ResizeObserver(draw);ro.observe($('sec'));
 load(0);
 }
 </script>
-<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body></html>
