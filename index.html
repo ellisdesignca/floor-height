@@ -107,6 +107,13 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
 .cmbox b{display:block;font:600 16px/1.3 Archivo,sans-serif;margin-bottom:4px}
 .trim a{color:var(--red);font-weight:600;font-size:14px;margin-top:auto;text-decoration:none}
 .trim a:hover{text-decoration:underline}
+.tabbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);display:flex;gap:4px;overflow-x:auto}
+.tabs button{border:0;border-radius:0;background:none;min-height:52px;padding:0 18px;font:600 16px Archivo,sans-serif;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.panel{padding-top:clamp(18px,3vw,28px)}
+.panel[hidden]{display:none}
 @media(max-width:780px){.top,.cols,.row2{grid-template-columns:minmax(0,1fr)}.fig{min-height:260px}}
 @media(max-width:560px){.layer{grid-template-columns:48px minmax(0,1fr) auto;grid-template-areas:'sw nm nm' '. in ac'}}
 </style></head><body>
@@ -133,7 +140,13 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
   </div>
 </div>
 
-<div class="band" style="padding-top:0">
+<nav class="tabbar" role="tablist" aria-label="Sections"><div class="tabs">
+  <button role="tab" id="t-layers" aria-controls="p-layers" data-tab="layers">Layers</button>
+  <button role="tab" id="t-next" aria-controls="p-next" data-tab="next">Next room</button>
+  <button role="tab" id="t-trims" aria-controls="p-trims" data-tab="trims">Trims</button>
+</div></nav>
+
+<div class="band panel" role="tabpanel" id="p-layers" aria-labelledby="t-layers">
   <div class="startrow"><div class="startsel"><label for="ex">Start from a common job</label><select id="ex"></select></div><button id="reset">Clear layers</button></div>
   <div class="cols">
     <div class="stackcard"><h2>Coming out <span id="hOld"></span></h2><div id="old"></div><button class="add" data-add="old">+ Add layer</button><div id="pk-old"></div><div class="sum"><span>Total</span><span id="sOld"></span></div></div>
@@ -143,7 +156,7 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
   <p class="hint">1/4" = 0.250" = 6.4 mm · 1/8" = 0.125" = 3.2 mm · 1/16" = 0.063" = 1.6 mm</p>
 </div>
 
-<div class="band" style="padding-top:0">
+<div class="band panel" role="tabpanel" id="p-next" aria-labelledby="t-next">
   <h2>Next room height</h2>
   <div class="note" style="margin-bottom:6px">Compare using</div>
   <div class="row2">
@@ -157,7 +170,7 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
   </div>
 </div>
 
-<div class="band" style="padding-top:0">
+<div class="band panel" role="tabpanel" id="p-trims" aria-labelledby="t-trims">
   <h2>Trims that fit</h2>
   <p class="lede" style="margin-bottom:10px">General trims Ritchie's carries, filtered to this job's heights. Pick where the new floor ends.</p>
   <div class="sits" role="group" aria-label="Where the new floor ends">
@@ -169,10 +182,9 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
   <p class="basis" id="basis"></p>
   <div class="cmbox" id="cm"></div>
   <div class="trims" id="trims" aria-live="polite"></div>
-  <p class="hint">Trims and colours from the RFMS export of Dec 4, 2026; heights from the brands' specs. Check RFMS for stock before quoting. More profiles are on the m-d Pro, Goodfellow and Schluter boards and can be ordered.</p>
 </div>
 
-<div class="band" style="padding-top:0">
+<div class="band" style="padding-top:0;border-top:1px solid var(--line);padding-top:14px">
   <p class="note">Typical thicknesses only. Check the product spec sheet, the flange and the doors on site before quoting.</p>
 </div>
 
@@ -380,7 +392,7 @@ function calc(){
 }
 function trims(n,after){
   const aa=Math.abs(after),k=SIT,v=k==='hard'?aa:n,fmt=mm=>U.eu==='in'?inch(mm)+' ('+mmT(mm)+')':mmT(mm)+' ('+inch(mm)+')';
-  $('basis').innerHTML=k==='hard'?(aa<1.5?'Matching trims for a <b>level</b> doorway (set in Next room height).':'Matching trims for a <b>'+fmt(aa)+'</b> step at the doorway (set in Next room height).'):'Matching trims for a new floor <b>'+fmt(n)+'</b> thick.';
+  $('basis').innerHTML=k==='hard'?(aa<1.5?'Matching trims for a <b>level</b> doorway (set in the Next room tab).':'Matching trims for a <b>'+fmt(aa)+'</b> step at the doorway (set in the Next room tab).'):'Matching trims for a new floor <b>'+fmt(n)+'</b> thick.';
   const cm=CM.filter(c=>c.k[k]&&n>=c.t[0]-0.6&&n<=c.t[1]+0.6);
   $('cm').innerHTML='<b>Colour-matched trims</b>'+(cm.length?'Floors this thick with their own trims in the floor\u2019s colour: '+cm.map(c=>esc(c.n)+' ('+esc(c.k[k])+')').join(', ')+'. Use those first if the job is one of these floors.':'Many floors (HydroGen, Cloud 8, Magma, Concerto, Roxston, Maven, Nouveau) have their own trims in the floor\u2019s colour. None of those is this thickness, so use a trim below.')+' Look them up in RFMS under the product name.';
   const ok=T.filter(t=>{const r=t.u[k];if(!r)return false;if(t.f&&(n<t.f[0]-0.3||n>t.f[1]+0.3))return false;return v>=r[0]-0.3&&v<=r[1]+0.3});
@@ -415,6 +427,14 @@ $('reset').addEventListener('click',()=>{$('ex').value=EX.length-1;load(EX.lengt
 const ro=new ResizeObserver(draw);ro.observe($('sec'));
 load(0);
 }
+</script>
+<script>
+{const tabs=[...document.querySelectorAll('[data-tab]')];
+ function show(k,focus){tabs.forEach(b=>{const on=b.dataset.tab===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById('p-'+b.dataset.tab).hidden=!on;if(on&&focus)b.focus()});try{localStorage.setItem('fhc-tab',k)}catch(e){}}
+ tabs.forEach((b,i)=>{b.addEventListener('click',()=>{show(b.dataset.tab);const bar=document.querySelector('.tabbar');if(bar.getBoundingClientRect().top<=0)bar.scrollIntoView()});
+  b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();show(tabs[(i+d+tabs.length)%tabs.length].dataset.tab,true)}})});
+ let k='layers';try{k=localStorage.getItem('fhc-tab')||k}catch(e){}
+ if(!document.getElementById('p-'+k))k='layers';show(k)}
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
 </body></html>
