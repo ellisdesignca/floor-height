@@ -156,6 +156,18 @@ h3,label,.note{font-weight:600}
 .primary{font-weight:800}
 .primary:hover:not(:disabled){background:#ba0718;border-color:#ba0718}
 .add{font-weight:700;color:var(--red);border-style:dashed}
+/* Motion: quick and quiet. Feedback on taps, smooth state changes, nothing that slows typing. */
+button,.seg button,.chip,.mode,.tabs button,.tabs button svg,select,input{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .12s ease}
+button:active:not(:disabled){transform:scale(.97)}
+.tabs button:active,.seg button:active{transform:none}
+.seg button:active:not([aria-pressed=true]),.tabs button:active{background:var(--card)}
+.res .hero{transition:background-color .35s ease}
+.big.bump{animation:bump .22s ease-out}
+@keyframes bump{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+.panel:not([hidden]){animation:rise .22s ease-out}
+.pick{animation:rise .2s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:1100px){.cols,.row2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:780px){.top{grid-template-columns:minmax(0,1fr)}.fig{min-height:260px}}
 @media(max-width:560px){.layer{grid-template-columns:48px minmax(0,1fr) auto;grid-template-areas:'sw nm nm' '. in ac'}}
@@ -457,7 +469,7 @@ function calc(){
   const o=tot(S.old),n=tot(S.new),d=n-o,a=Math.abs(d),same=a<1.5,sg=d>0?'+':d<0?'−':'';
   $('sOld').textContent=both(o);$('sNew').textContent=both(n);
   $('hOld').textContent=S.old.length+' layer'+(S.old.length===1?'':'s');$('hNew').textContent=S.new.length+' layer'+(S.new.length===1?'':'s');
-  $('big').innerHTML=(U.eu==='in'?sg+inch(d):sg+a.toFixed(1)+' mm')+`<small>${U.eu==='in'?mmT(d):inch(d)} · now ${U.eu==='in'?inch(o):mmT(o)}, new ${U.eu==='in'?inch(n):mmT(n)}</small>`;
+  const bv=(U.eu==='in'?sg+inch(d):sg+a.toFixed(1)+' mm'),bg=$('big');if(bg.dataset.v!==undefined&&bg.dataset.v!==bv){bg.classList.remove('bump');void bg.offsetWidth;bg.classList.add('bump')}bg.dataset.v=bv;bg.innerHTML=bv+`<small>${U.eu==='in'?mmT(d):inch(d)} · now ${U.eu==='in'?inch(o):mmT(o)}, new ${U.eu==='in'?inch(n):mmT(n)}</small>`;
   document.querySelector('.res').classList.toggle('ok',same);$('dir').textContent=same?'About the same height':d>0?'New floor is higher':'New floor is lower';
   const f=[];
   if(same)f.push(['ok','No height flags. Within about 1/16".']);
