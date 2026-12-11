@@ -10,22 +10,22 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Floor Height">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: practical site tool, calm and exact, like a good spec sheet.
    IDEA: a cut-away of the floor build-up: old stack beside new stack, each layer drawn as it looks cut from the side.
    PICTURE: the live cross-section with labelled layers and the change marked between the stacks, beside the big result.
    COLOUR and TYPE: white ground, ink, Ritchie's red as the one accent, real material colours; Archivo figures, Inter text.
    LAYOUT: title + unit toggles, result + section, layer stacks with a visual picker, next room height */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#16161a,#ececec);--mut:light-dark(#5d5d66,#a7a7ad);--line:light-dark(#e3e3e6,#2c2c30);--card:light-dark(#f5f5f6,#1b1b1e);--red:#d71f26;--sub:light-dark(#d6bd93,#7d6849);--subt:light-dark(#4a3a22,#efe2c8)}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#16161a,#ececec);--mut:light-dark(#5d5d66,#a7a7ad);--line:light-dark(#e3e3e6,#2c2c30);--card:light-dark(#f5f5f6,#1b1b1e);--red:#da1e26;--navy:light-dark(#001d51,#9fb4e0);--tint:light-dark(#eef3fa,#16213a);--sub:light-dark(#d6bd93,#7d6849);--subt:light-dark(#4a3a22,#efe2c8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(18px,3.5vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 h1{font:800 clamp(28px,4vw,40px)/1.05 Archivo,sans-serif;margin:0 0 6px}
 h2{font:600 20px/1.2 Archivo,sans-serif;margin:0 0 10px}
-h3{font:600 13px/1.2 Inter,sans-serif;color:var(--mut);margin:14px 0 6px}
+h3{font:600 13px/1.2 Archivo,sans-serif;color:var(--mut);margin:14px 0 6px}
 .lede{color:var(--mut);margin:0;max-width:62ch}
 .tools{display:flex;gap:12px;flex-wrap:wrap}
 .tool{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
@@ -35,18 +35,18 @@ h3{font:600 13px/1.2 Inter,sans-serif;color:var(--mut);margin:14px 0 6px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px;margin-top:20px}
 .res{background:var(--card);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
-.big{font:800 clamp(44px,7vw,68px)/1 Archivo,sans-serif;color:var(--red);white-space:nowrap}
-.big small{display:block;font:600 16px/1.4 Inter,sans-serif;color:var(--mut);margin-top:6px}
+.big{font:800 clamp(38px,6vw,58px)/1 Archivo,sans-serif;font-stretch:125%;color:var(--red);white-space:nowrap}
+.big small{display:block;font:600 16px/1.4 Archivo,sans-serif;color:var(--mut);margin-top:6px;white-space:normal}
 .dir{font:600 19px/1.3 Archivo,sans-serif}
 .flags{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .flags li{padding-left:18px;position:relative;font-size:15px}.flags li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--red)}
-.flags li.ok::before{background:#2e9b5b}
+.flags li.ok::before{background:#16a34a}
 .fig{position:relative;min-height:320px;background:var(--card);border-radius:14px;overflow:hidden}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 .stackcard{border:1px solid var(--line);border-radius:14px;padding:16px}
 .stackcard h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.stackcard h2 span{font:500 14px Inter,sans-serif;color:var(--mut);white-space:nowrap}
+.stackcard h2 span{font:500 14px Archivo,sans-serif;color:var(--mut);white-space:nowrap}
 .layer{display:grid;grid-template-columns:48px minmax(0,1fr) 84px auto;grid-template-areas:'sw nm in ac';gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .layer>.sw{grid-area:sw;width:48px;height:32px;border-radius:6px;display:block}
 .lname{grid-area:nm;text-align:left;padding:4px 10px;line-height:1.25;display:flex;justify-content:space-between;align-items:center;gap:6px}
@@ -54,7 +54,7 @@ h3{font:600 13px/1.2 Inter,sans-serif;color:var(--mut);margin:14px 0 6px}
 .lname i{font-style:normal;color:var(--mut);font-size:18px}
 .layer>input{grid-area:in}.acts{grid-area:ac;display:flex;gap:4px}
 .acts button{width:40px;padding:0;font-size:18px}.acts button:disabled{opacity:.3;cursor:default}
-select,input,button,textarea{font:16px Inter,sans-serif;color:var(--ink)}
+select,input,button,textarea{font:16px Archivo,sans-serif;color:var(--ink)}
 select,input{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;width:100%}
 input{text-align:right}
 button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;padding:0 14px}
@@ -76,7 +76,7 @@ button:hover:not(:disabled){border-color:var(--mut)}
 .pres{display:grid;gap:6px;margin-bottom:6px}
 .pr{display:flex;align-items:center;gap:10px;text-align:left;padding:6px 10px 6px 6px;line-height:1.3}
 .pr img,.pr .ph{width:48px;height:48px;border-radius:6px;object-fit:cover;flex:none;background:var(--card)}
-.pr b{display:block}.pr small{display:block;color:var(--mut);font-size:13px}.pr em{font-style:normal;color:#2e9b5b;font-weight:600}
+.pr b{display:block}.pr small{display:block;color:var(--mut);font-size:13px}.pr em{font-style:normal;color:#16a34a;font-weight:600}
 .cmp{display:flex;gap:12px;align-items:flex-start}.cmp img{width:72px;height:72px;border-radius:8px;object-fit:cover;flex:none}
 .cmbox a{color:var(--red);font-weight:600;text-decoration:none;margin-right:12px;white-space:nowrap}
 .hint{font-size:13px;color:var(--mut);margin:8px 0 0}
@@ -122,6 +122,40 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
 .panel{padding-top:clamp(18px,3vw,28px)}
 .panel[hidden]{display:none}
+
+/* Ritchie's brand pass: Archivo throughout, red leads, navy accents, two corner sizes, bigger taps */
+.brand{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:4px solid var(--red);margin-bottom:18px}
+.brand img{width:120px;height:40px;object-fit:contain;display:block}
+.brandr{display:flex;align-items:center;gap:14px}.seg.sm button{min-height:36px;padding:0 12px;font-size:14px}
+.brand .eb{font:800 12px/1.3 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-align:right}
+h1{font-weight:900;letter-spacing:-.01em}
+.res,.fig,.stackcard,.sug,.pick,.trim,.cmbox{border-radius:10px}
+.seg,select,input,button,.trim .pf,.layer>.sw,.mat svg,.pr img,.pr .ph,.cmp img{border-radius:6px}
+.chip{border-radius:999px}
+button,select,input{min-height:48px}select,input{height:48px}
+.seg button[aria-pressed=true],.sit[aria-pressed=true]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.res{padding:0;overflow:hidden;gap:0}
+.res .lbl{font:800 12px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.85;margin-bottom:8px}
+.res.ok .hero{background:#001d51}
+.res .hero{background:var(--red);color:#fff;padding:18px 20px 16px}
+.big{color:#fff}.big small{color:rgba(255,255,255,.85)}
+.res .rest{padding:16px 20px 18px;display:flex;flex-direction:column;gap:8px}
+.stackcard h2,#p-next>h2,#p-trims>h2{font:800 13px/1.2 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.stackcard h2 span{font:600 14px Archivo,sans-serif;letter-spacing:0;text-transform:none}
+.sum{border-top:3px solid var(--red);font-weight:800}
+.sum span:last-child{font-size:18px}
+h3,label,.note{font-weight:600}
+.tabs button{font-weight:800;display:inline-flex;align-items:center;gap:8px}
+.tabs button svg{width:18px;height:18px;flex:none;color:var(--mut)}
+.tabs button[aria-selected=true] svg{color:var(--red)}
+.cmbox{border-left:0;background:var(--tint)}
+.cmbox b{color:var(--navy);font-weight:800}
+.trim h4{font-weight:800}
+.trim .br{color:var(--navy);font-weight:700}
+.mode[aria-pressed=true]{background:var(--tint)}
+.primary{font-weight:800}
+.primary:hover:not(:disabled){background:#ba0718;border-color:#ba0718}
+.add{font-weight:700;color:var(--red);border-style:dashed}
 @media(max-width:1100px){.cols,.row2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:780px){.top{grid-template-columns:minmax(0,1fr)}.fig{min-height:260px}}
 @media(max-width:560px){.layer{grid-template-columns:48px minmax(0,1fr) auto;grid-template-areas:'sw nm nm' '. in ac'}}
@@ -131,9 +165,10 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
 </defs></svg>
 
 <div class="band">
+  <div class="brand"><img src="img/logo.png" alt="Ritchie's Flooring Warehouse, est. 1966"><div class="brandr"><div class="eb">Estimating tools</div><div class="seg sm" role="group" aria-label="Theme"><button data-theme-btn="light">Light</button><button data-theme-btn="dark">Dark</button></div></div></div>
   <div class="head">
     <div><h1>Floor height calculator</h1>
-    <p class="lede">Add the layers coming out and going in, above what stays (usually the subfloor). Pick a material, then its thickness. Fractions like 3/8 work in every box.</p></div>
+    <p class="lede">Add the layers coming out and going in, above the existing subfloor. Pick a material, then its thickness. Fractions like 3/8 work in every box.</p></div>
     <div class="tools">
       <div class="tool">Enter thickness in<div class="seg" role="group" aria-label="Enter thickness in"><button data-seg="eu" data-v="mm">mm</button><button data-seg="eu" data-v="in">inches</button></div></div>
       <div class="tool">Show inches as<div class="seg" role="group" aria-label="Show inches as"><button data-seg="fmt" data-v="frac">1/16"</button><button data-seg="fmt" data-v="dec">0.000"</button></div></div>
@@ -141,18 +176,18 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
   </div>
   <div class="top">
     <div class="res">
-      <div class="big" id="big"></div>
-      <div class="dir" id="dir"></div>
-      <ul class="flags" id="flags"></ul>
+      <div class="hero"><div class="lbl">Height change</div><div class="big" id="big"></div></div>
+      <div class="rest"><div class="dir" id="dir"></div>
+      <ul class="flags" id="flags"></ul></div>
     </div>
     <div class="fig" role="img" aria-label="Cross-section of the old and new floor layers"><svg id="sec"></svg></div>
   </div>
 </div>
 
 <nav class="tabbar" role="tablist" aria-label="Sections"><div class="tabs">
-  <button role="tab" id="t-layers" aria-controls="p-layers" data-tab="layers">Layers</button>
-  <button role="tab" id="t-next" aria-controls="p-next" data-tab="next">Next room</button>
-  <button role="tab" id="t-trims" aria-controls="p-trims" data-tab="trims">Trims</button>
+  <button role="tab" id="t-layers" aria-controls="p-layers" data-tab="layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Layers</button>
+  <button role="tab" id="t-next" aria-controls="p-next" data-tab="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h6v-5h6V7h6"/></svg>Next room</button>
+  <button role="tab" id="t-trims" aria-controls="p-trims" data-tab="trims"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18"/><path d="M5 18c0-4 3-7 7-7s7 3 7 7"/></svg>Trims</button>
 </div></nav>
 
 <div class="band panel" role="tabpanel" id="p-layers" aria-labelledby="t-layers">
@@ -170,7 +205,7 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
   <div class="note" style="margin-bottom:6px">Compare using</div>
   <div class="row2">
     <div>
-      <div class="modes" role="group" aria-label="Compare using"><button class="mode" data-mode="step" aria-pressed="true"><svg viewBox="0 0 160 70" aria-hidden="true"><defs><clipPath id="cs"><rect x="4" y="52" width="152" height="12"/></clipPath></defs><g clip-path="url(#cs)" stroke="var(--mut)" stroke-width=".8"><line x1="-8" y1="64" x2="4" y2="52"/><line x1="-2" y1="64" x2="10" y2="52"/><line x1="4" y1="64" x2="16" y2="52"/><line x1="10" y1="64" x2="22" y2="52"/><line x1="16" y1="64" x2="28" y2="52"/><line x1="22" y1="64" x2="34" y2="52"/><line x1="28" y1="64" x2="40" y2="52"/><line x1="34" y1="64" x2="46" y2="52"/><line x1="40" y1="64" x2="52" y2="52"/><line x1="46" y1="64" x2="58" y2="52"/><line x1="52" y1="64" x2="64" y2="52"/><line x1="58" y1="64" x2="70" y2="52"/><line x1="64" y1="64" x2="76" y2="52"/><line x1="70" y1="64" x2="82" y2="52"/><line x1="76" y1="64" x2="88" y2="52"/><line x1="82" y1="64" x2="94" y2="52"/><line x1="88" y1="64" x2="100" y2="52"/><line x1="94" y1="64" x2="106" y2="52"/><line x1="100" y1="64" x2="112" y2="52"/><line x1="106" y1="64" x2="118" y2="52"/><line x1="112" y1="64" x2="124" y2="52"/><line x1="118" y1="64" x2="130" y2="52"/><line x1="124" y1="64" x2="136" y2="52"/><line x1="130" y1="64" x2="142" y2="52"/><line x1="136" y1="64" x2="148" y2="52"/><line x1="142" y1="64" x2="154" y2="52"/><line x1="148" y1="64" x2="160" y2="52"/><line x1="154" y1="64" x2="166" y2="52"/></g><rect x="4" y="52" width="152" height="12" fill="none" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/><rect x="4" y="44" width="76" height="8" fill="var(--bg)" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/><rect x="80" y="26" width="76" height="26" fill="var(--bg)" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/><path d="M80 35h76M80 44h76M104 26v9M132 35v9M116 44v8" fill="none" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width=".9"/><line x1="52" x2="79" y1="26" y2="26" stroke="#d71f26" stroke-width="1.1" stroke-dasharray="3 2.5"/><line x1="64" x2="64" y1="27" y2="43" stroke="#d71f26" stroke-width="1.6"/><path d="M60.5 31 L64 26.8 L67.5 31 M60.5 39 L64 43.2 L67.5 39" fill="none" stroke="#d71f26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Floor to floor</b><small>The step at the doorway, from this floor to the next room's floor</small></button><button class="mode" data-mode="thick" aria-pressed="false"><svg viewBox="0 0 160 70" aria-hidden="true"><defs><clipPath id="ct"><rect x="4" y="52" width="152" height="12"/></clipPath></defs><g clip-path="url(#ct)" stroke="var(--mut)" stroke-width=".8"><line x1="-8" y1="64" x2="4" y2="52"/><line x1="-2" y1="64" x2="10" y2="52"/><line x1="4" y1="64" x2="16" y2="52"/><line x1="10" y1="64" x2="22" y2="52"/><line x1="16" y1="64" x2="28" y2="52"/><line x1="22" y1="64" x2="34" y2="52"/><line x1="28" y1="64" x2="40" y2="52"/><line x1="34" y1="64" x2="46" y2="52"/><line x1="40" y1="64" x2="52" y2="52"/><line x1="46" y1="64" x2="58" y2="52"/><line x1="52" y1="64" x2="64" y2="52"/><line x1="58" y1="64" x2="70" y2="52"/><line x1="64" y1="64" x2="76" y2="52"/><line x1="70" y1="64" x2="82" y2="52"/><line x1="76" y1="64" x2="88" y2="52"/><line x1="82" y1="64" x2="94" y2="52"/><line x1="88" y1="64" x2="100" y2="52"/><line x1="94" y1="64" x2="106" y2="52"/><line x1="100" y1="64" x2="112" y2="52"/><line x1="106" y1="64" x2="118" y2="52"/><line x1="112" y1="64" x2="124" y2="52"/><line x1="118" y1="64" x2="130" y2="52"/><line x1="124" y1="64" x2="136" y2="52"/><line x1="130" y1="64" x2="142" y2="52"/><line x1="136" y1="64" x2="148" y2="52"/><line x1="142" y1="64" x2="154" y2="52"/><line x1="148" y1="64" x2="160" y2="52"/><line x1="154" y1="64" x2="166" y2="52"/></g><rect x="4" y="52" width="152" height="12" fill="none" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/><rect x="4" y="44" width="76" height="8" fill="var(--bg)" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/><rect x="80" y="26" width="76" height="26" fill="var(--bg)" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/><path d="M80 35h76M80 44h76M104 26v9M132 35v9M116 44v8" fill="none" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width=".9"/><rect x="136" y="27.5" width="14" height="23" fill="var(--bg)" stroke="none"/><line x1="143" x2="143" y1="27" y2="51" stroke="#d71f26" stroke-width="1.6"/><path d="M139.5 31 L143 26.8 L146.5 31 M139.5 47 L143 51.2 L146.5 47" fill="none" stroke="#d71f26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Subfloor to floor</b><small>The next room's full floor thickness, from the subfloor up</small></button></div>
+      <div class="modes" role="group" aria-label="Compare using"><button class="mode" data-mode="step" aria-pressed="true"><svg viewBox="0 0 160 70" aria-hidden="true"><defs><clipPath id="cs"><rect x="4" y="52" width="152" height="12"/></clipPath></defs><g clip-path="url(#cs)" stroke="var(--mut)" stroke-width=".8"><line x1="-8" y1="64" x2="4" y2="52"/><line x1="-2" y1="64" x2="10" y2="52"/><line x1="4" y1="64" x2="16" y2="52"/><line x1="10" y1="64" x2="22" y2="52"/><line x1="16" y1="64" x2="28" y2="52"/><line x1="22" y1="64" x2="34" y2="52"/><line x1="28" y1="64" x2="40" y2="52"/><line x1="34" y1="64" x2="46" y2="52"/><line x1="40" y1="64" x2="52" y2="52"/><line x1="46" y1="64" x2="58" y2="52"/><line x1="52" y1="64" x2="64" y2="52"/><line x1="58" y1="64" x2="70" y2="52"/><line x1="64" y1="64" x2="76" y2="52"/><line x1="70" y1="64" x2="82" y2="52"/><line x1="76" y1="64" x2="88" y2="52"/><line x1="82" y1="64" x2="94" y2="52"/><line x1="88" y1="64" x2="100" y2="52"/><line x1="94" y1="64" x2="106" y2="52"/><line x1="100" y1="64" x2="112" y2="52"/><line x1="106" y1="64" x2="118" y2="52"/><line x1="112" y1="64" x2="124" y2="52"/><line x1="118" y1="64" x2="130" y2="52"/><line x1="124" y1="64" x2="136" y2="52"/><line x1="130" y1="64" x2="142" y2="52"/><line x1="136" y1="64" x2="148" y2="52"/><line x1="142" y1="64" x2="154" y2="52"/><line x1="148" y1="64" x2="160" y2="52"/><line x1="154" y1="64" x2="166" y2="52"/></g><rect x="4" y="52" width="152" height="12" fill="none" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/><rect x="4" y="44" width="76" height="8" fill="var(--bg)" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/><rect x="80" y="26" width="76" height="26" fill="var(--bg)" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/><path d="M80 35h76M80 44h76M104 26v9M132 35v9M116 44v8" fill="none" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width=".9"/><line x1="52" x2="79" y1="26" y2="26" stroke="#da1e26" stroke-width="1.1" stroke-dasharray="3 2.5"/><line x1="64" x2="64" y1="27" y2="43" stroke="#da1e26" stroke-width="1.6"/><path d="M60.5 31 L64 26.8 L67.5 31 M60.5 39 L64 43.2 L67.5 39" fill="none" stroke="#da1e26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Floor to floor</b><small>The step at the doorway, from this floor to the next room's floor</small></button><button class="mode" data-mode="thick" aria-pressed="false"><svg viewBox="0 0 160 70" aria-hidden="true"><defs><clipPath id="ct"><rect x="4" y="52" width="152" height="12"/></clipPath></defs><g clip-path="url(#ct)" stroke="var(--mut)" stroke-width=".8"><line x1="-8" y1="64" x2="4" y2="52"/><line x1="-2" y1="64" x2="10" y2="52"/><line x1="4" y1="64" x2="16" y2="52"/><line x1="10" y1="64" x2="22" y2="52"/><line x1="16" y1="64" x2="28" y2="52"/><line x1="22" y1="64" x2="34" y2="52"/><line x1="28" y1="64" x2="40" y2="52"/><line x1="34" y1="64" x2="46" y2="52"/><line x1="40" y1="64" x2="52" y2="52"/><line x1="46" y1="64" x2="58" y2="52"/><line x1="52" y1="64" x2="64" y2="52"/><line x1="58" y1="64" x2="70" y2="52"/><line x1="64" y1="64" x2="76" y2="52"/><line x1="70" y1="64" x2="82" y2="52"/><line x1="76" y1="64" x2="88" y2="52"/><line x1="82" y1="64" x2="94" y2="52"/><line x1="88" y1="64" x2="100" y2="52"/><line x1="94" y1="64" x2="106" y2="52"/><line x1="100" y1="64" x2="112" y2="52"/><line x1="106" y1="64" x2="118" y2="52"/><line x1="112" y1="64" x2="124" y2="52"/><line x1="118" y1="64" x2="130" y2="52"/><line x1="124" y1="64" x2="136" y2="52"/><line x1="130" y1="64" x2="142" y2="52"/><line x1="136" y1="64" x2="148" y2="52"/><line x1="142" y1="64" x2="154" y2="52"/><line x1="148" y1="64" x2="160" y2="52"/><line x1="154" y1="64" x2="166" y2="52"/></g><rect x="4" y="52" width="152" height="12" fill="none" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/><rect x="4" y="44" width="76" height="8" fill="var(--bg)" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/><rect x="80" y="26" width="76" height="26" fill="var(--bg)" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/><path d="M80 35h76M80 44h76M104 26v9M132 35v9M116 44v8" fill="none" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width=".9"/><rect x="136" y="27.5" width="14" height="23" fill="var(--bg)" stroke="none"/><line x1="143" x2="143" y1="27" y2="51" stroke="#da1e26" stroke-width="1.6"/><path d="M139.5 31 L143 26.8 L146.5 31 M139.5 47 L143 51.2 L146.5 47" fill="none" stroke="#da1e26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Subfloor to floor</b><small>The next room's full floor thickness, from the subfloor up</small></button></div>
       <label for="gap" id="gapL"></label>
       <div class="inl"><input id="gap" type="text" autocomplete="off" spellcheck="false" value="0"><select id="gapU" style="max-width:90px" aria-label="Unit"><option value="mm">mm</option><option value="in">in</option></select></div>
       <p class="hint" id="gapH"></p>
@@ -359,22 +394,22 @@ function tex(id,w,h){
   const bands=(y,hh,n,a,b)=>{let s='';const bh=hh/n;for(let i=0;i<n;i++)s+=R(0,y+i*bh,w,bh+0.3,i%2?b:a);return s};
   let r='';
   switch(id){
-    case'sheet':r=R(0,0,w,h,'#8fa8b9')+R(0,0,w,Math.min(1.6,h*.3),'#d5e2ea')+dots(0,h,'#6f8a9c',9,.7);break;
+    case'sheet':r=R(0,0,w,h,'#9aa8b4')+R(0,0,w,Math.min(1.6,h*.3),'#dfe5ea')+dots(0,h,'#7d8a96',9,.7);break;
     case'stick':r=R(0,0,w,h,'#d3c8b2');for(let i=0,x=0;x<w;x+=22,i++)if(i%2)r+=R(x,0,22,h,'#b6a78a');r+=V(0,h,22,22,'#7e715b',1);break;
     case'lvpg':r=R(0,0,w,h,'#94795c')+R(0,0,w,Math.max(1,h*.25),'#c2ad92')+V(0,h,64,26,'#4f3d2b');break;
-    case'lvpc':{const p=Math.max(1,h*.2);r=R(0,0,w,h-p,'#94795c')+R(0,0,w,Math.max(1,(h-p)*.22),'#c2ad92')+V(0,h-p,64,26,'#4f3d2b')+R(0,h-p,w,p,'#3f8e63');break}
+    case'lvpc':{const p=Math.max(1,h*.2);r=R(0,0,w,h-p,'#94795c')+R(0,0,w,Math.max(1,(h-p)*.22),'#c2ad92')+V(0,h-p,64,26,'#4f3d2b')+R(0,h-p,w,p,'#7fa08b');break}
     case'lam':r=R(0,0,w,h,'#7c6e5f')+R(0,0,w,Math.min(4,Math.max(1.2,h*.14)),'#d3a96f')+dots(h*.2,h*.75,'#5f5347',7,.6)+V(0,h,72,40,'#3f362c');break;
     case'eng':{const v=Math.max(1.5,h*.22),n=Math.max(2,Math.min(7,Math.round((h-v)/3.5)));r=R(0,0,w,v,'#9c5f31')+bands(v,h-v,n,'#e6c792','#c99e60')+V(0,h,88,52,'#5b371b');break}
     case'sol':r=R(0,0,w,h,'#a4673a');if(h>9)for(let k=1;k<4;k++)r+=`<path d="M0 ${(h*k/4).toFixed(1)} q ${w/4} -1.6 ${w/2} 0 t ${w/2} 0" stroke="#7f4a24" fill="none" stroke-width=".8"/>`;r+=V(0,h,104,60,'#4e2c12',1.4);break;
-    case'cpt':{const p=h*.38;r=R(0,0,w,h-p,'#9585b4');for(let x=2;x<w;x+=3.5)r+=`<line x1="${x}" x2="${x+(x%7<3.5?.8:-.8)}" y1="${(h-p).toFixed(1)}" y2="${Math.max(0,(h-p)*.12).toFixed(1)}" stroke="#6f5f92" stroke-width="1"/>`;r+=R(0,h-p,w,p,'#c5b28c')+dots(h-p,p,'#8f7b57',5,1);break}
+    case'cpt':{const p=h*.38;r=R(0,0,w,h-p,'#a89c8e');for(let x=2;x<w;x+=3.5)r+=`<line x1="${x}" x2="${x+(x%7<3.5?.8:-.8)}" y1="${(h-p).toFixed(1)}" y2="${Math.max(0,(h-p)*.12).toFixed(1)}" stroke="#85796b" stroke-width="1"/>`;r+=R(0,h-p,w,p,'#c5b28c')+dots(h-p,p,'#8f7b57',5,1);break}
     case'tile':{const t=Math.max(1,h*.3);r=R(0,0,w,h-t,'#dcd6cc')+R(0,0,w,Math.max(1,(h-t)*.12),'#f4f1ea');for(let x=44;x<w;x+=92)r+=R(x-1.5,0,3,h-t,'#8c867c');let z=`M0 ${h}`;for(let x=0;x<=w;x+=8)z+=` L${x} ${(h-t+(x/8%2?t*.45:0)).toFixed(1)}`;z+=` L${w} ${h} Z`;r+=R(0,h-t,w,t,'#9a9ea2')+`<path d="${z}" fill="#83878b"/>`;break}
     case'mer':r=bands(0,h,3,'#c07a52','#a55f3b');break;
     case'upl':r=bands(0,h,3,'#e9d3a6','#d3b47c');break;
     case'ply':r=bands(0,h,Math.max(3,Math.min(9,Math.round(h/2.6))|1),'#e2bf88','#c69b5f');break;
     case'cbu':r=R(0,0,w,h,'#8f9397')+dots(0,h,'#6c7074',4,.9)+dots(0,h,'#b5b9bc',7,.7)+R(0,0,w,.8,'#e3e3e3')+R(0,h-.8,w,.8,'#e3e3e3');break;
-    case'mem':{const t=h*.3,y0=h*.15,hh=h*.5;r=R(0,0,w,h,'#a2a6aa');let z=`M0 ${y0+hh}`;for(let x=0;x<w;x+=10)z+=` L${x} ${y0} L${x+5} ${y0} L${x+5} ${y0+hh} L${x+10} ${y0+hh}`;r+=`<path d="${z}" stroke="#e8942a" stroke-width="${Math.max(1,h*.12).toFixed(1)}" fill="none"/>`+R(0,h-t,w,Math.max(.8,h*.06),'#f4f1ea');break}
+    case'mem':{const t=h*.3,y0=h*.15,hh=h*.5;r=R(0,0,w,h,'#a2a6aa');let z=`M0 ${y0+hh}`;for(let x=0;x<w;x+=10)z+=` L${x} ${y0} L${x+5} ${y0} L${x+5} ${y0+hh} L${x+10} ${y0+hh}`;r+=`<path d="${z}" stroke="#d98a2b" stroke-width="${Math.max(1,h*.12).toFixed(1)}" fill="none"/>`+R(0,h-t,w,Math.max(.8,h*.06),'#f4f1ea');break}
     case'slc':r=R(0,0,w,h,'#bdbcb6')+dots(0,h,'#9d9c95',6,.7);break;
-    case'ul':{r=R(0,0,w,h,'#5ea57f');let k=0;for(let x=3;x<w;x+=6){k++;r+=`<circle cx="${x}" cy="${(h*((k*53%10)/10*.6+.2)).toFixed(1)}" r="${Math.min(1.4,h*.18).toFixed(1)}" fill="#86c3a1"/>`}break}
+    case'ul':{r=R(0,0,w,h,'#8fae9b');let k=0;for(let x=3;x<w;x+=6){k++;r+=`<circle cx="${x}" cy="${(h*((k*53%10)/10*.6+.2)).toFixed(1)}" r="${Math.min(1.4,h*.18).toFixed(1)}" fill="#b4cbbb"/>`}break}
     default:r=`<rect width="${w}" height="${h}" fill="url(#hatch)"/>`;
   }
   return r+`<rect width="${w}" height="${h}" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1"/>`;
@@ -406,14 +441,14 @@ function draw(){
   const x1=W/2-gap/2-cw,x2=W/2+gap/2;
   const stack=(arr,x,side)=>{let y=base,g='';arr.slice().reverse().forEach(l=>{const h=Math.max(3,(+l[1]||0)*sc);y-=h;
       g+=`<svg x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cw.toFixed(1)}" height="${h.toFixed(1)}" viewBox="0 0 ${cw.toFixed(1)} ${h.toFixed(1)}" overflow="hidden">${tex(l[0],cw,h)}</svg>`;
-      if(lab&&h>=15){const tx=side<0?x-10:x+cw+10;g+=`<text x="${tx}" y="${(y+h/2+4).toFixed(1)}" text-anchor="${side<0?'end':'start'}" font-size="12" fill="var(--mut)" font-family="Inter">${esc(byId[l[0]].n)}</text>`}});return g};
+      if(lab&&h>=15){const tx=side<0?x-10:x+cw+10;g+=`<text x="${tx}" y="${(y+h/2+4).toFixed(1)}" text-anchor="${side<0?'end':'start'}" font-size="12" fill="var(--mut)" font-family="Archivo">${esc(byId[l[0]].n)}</text>`}});return g};
   const yo=base-o*sc,yn=base-n*sc;
-  let g=`<rect x="0" y="${base}" width="${W}" height="${H-base}" fill="var(--sub)"/><text x="${W/2}" y="${base+27}" text-anchor="middle" font-size="13" fill="var(--subt)" font-family="Inter">Subfloor (stays)</text>`;
+  let g=`<rect x="0" y="${base}" width="${W}" height="${H-base}" fill="var(--sub)"/><text x="${W/2}" y="${base+27}" text-anchor="middle" font-size="13" fill="var(--subt)" font-family="Archivo">Existing subfloor</text>`;
   g+=stack(S.old,x1,-1)+stack(S.new,x2,1);
   g+=`<line x1="${(x1-6).toFixed(1)}" x2="${(x2+cw+6).toFixed(1)}" y1="${yo.toFixed(1)}" y2="${yo.toFixed(1)}" stroke="var(--mut)" stroke-dasharray="5 4"/>`;
   const hy=Math.min(yo,yn)-16;
-  g+=`<text x="${x1+cw/2}" y="${(hy-4).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)" font-family="Inter">Now ${inch(o)}</text>`;
-  g+=`<text x="${x2+cw/2}" y="${(hy-4).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)" font-family="Inter">New ${inch(n)}</text>`;
+  g+=`<text x="${x1+cw/2}" y="${(hy-4).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)" font-family="Archivo">Now ${inch(o)}</text>`;
+  g+=`<text x="${x2+cw/2}" y="${(hy-4).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)" font-family="Archivo">New ${inch(n)}</text>`;
   if(Math.abs(d)>=1.5){const cx=W/2;g+=`<line x1="${cx}" x2="${cx}" y1="${yo.toFixed(1)}" y2="${yn.toFixed(1)}" stroke="var(--red)" stroke-width="3"/><line x1="${cx-7}" x2="${cx+7}" y1="${yn.toFixed(1)}" y2="${yn.toFixed(1)}" stroke="var(--red)" stroke-width="3"/>`;
     g+=`<text x="${cx}" y="${(hy-24).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--red)" font-family="Archivo">${d>0?'+':'−'}${inch(d)}</text>`}
   s.innerHTML=g;
@@ -423,12 +458,12 @@ function calc(){
   $('sOld').textContent=both(o);$('sNew').textContent=both(n);
   $('hOld').textContent=S.old.length+' layer'+(S.old.length===1?'':'s');$('hNew').textContent=S.new.length+' layer'+(S.new.length===1?'':'s');
   $('big').innerHTML=(U.eu==='in'?sg+inch(d):sg+a.toFixed(1)+' mm')+`<small>${U.eu==='in'?mmT(d):inch(d)} · now ${U.eu==='in'?inch(o):mmT(o)}, new ${U.eu==='in'?inch(n):mmT(n)}</small>`;
-  $('dir').textContent=same?'About the same height':d>0?'New floor is higher':'New floor is lower';
+  document.querySelector('.res').classList.toggle('ok',same);$('dir').textContent=same?'About the same height':d>0?'New floor is higher':'New floor is lower';
   const f=[];
   if(same)f.push(['ok','No height flags. Within about 1/16".']);
   else if(d>0){f.push(['',a>=6?'Toilet: flange extension likely.':'Toilet: flange extension may be needed. An extra-thick wax ring may cover it.']);f.push(['','Check door clearance, bathroom and closet doors first.']);f.push(['','Baseboard kept: about '+inch(d)+' less will show.']);f.push(['','Dishwasher and fridge: check they still fit under the counter.'])}
   else{f.push(['','Reset baseboard: drywall may show above it.']);f.push(['','Toilet flange may sit high. Check it doesn’t rock.'])}
-  f.push(['','Explain the height change to the customer.']);
+  if(!same)f.push(['','Explain the height change to the customer.']);
   $('flags').innerHTML=f.map(x=>`<li class="${x[0]}">${esc(x[1])}</li>`).join('');
   const gm=GM,gv=(num($('gap').value)||0)*($('gapU').value==='in'?25.4:1),after=gm==='thick'?gv-n:gv-d,aa=Math.abs(after);
   $('gapL').textContent=gm==='thick'?"Subfloor to the top of the next room's floor":'Floor to floor: next room is higher than the current floor by';
@@ -501,5 +536,9 @@ load(0);
  let k='layers';try{k=localStorage.getItem('fhc-tab')||k}catch(e){}
  if(!document.getElementById('p-'+k))k='layers';show(k)}
 </script>
-<script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+(()=>{const r=document.documentElement;let t='light';try{t=localStorage.getItem('fhc-theme')||'light'}catch(_){}
+const set=v=>{r.dataset.theme=v;document.querySelectorAll('[data-theme-btn]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeBtn===v));try{localStorage.setItem('fhc-theme',v)}catch(_){}};
+document.querySelectorAll('[data-theme-btn]').forEach(b=>b.addEventListener('click',()=>set(b.dataset.themeBtn)));set(t)})();
+</script>
 </body></html>
